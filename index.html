@@ -1,0 +1,1118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nexus Digital | Tienda Oficial</title>
+  <style>
+    :root {
+      --bg-dark: #070b14;
+      --bg-card: #111827;
+      --bg-card-hover: #182235;
+      --primary: #00b4ff;
+      --primary-dark: #0066ff;
+      --accent-promo: #ef4444;
+      --accent-green: #22c55e;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: #1e293b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      padding-bottom: 100px;
+      line-height: 1.5;
+    }
+
+    /* Cinta Promocional Navidad */
+    .promo-bar {
+      background: linear-gradient(90deg, #b91c1c, #dc2626, #b91c1c);
+      color: #ffffff;
+      text-align: center;
+      padding: 8px 12px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    /* Hero / Portada */
+    .hero {
+      position: relative;
+      text-align: center;
+      padding: 40px 20px 30px;
+      background-image: linear-gradient(to bottom, rgba(7, 11, 20, 0.78), rgba(7, 11, 20, 0.98)), url('fondo.png');
+      background-size: cover;
+      background-position: center;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .logo-img {
+      width: 90px;
+      height: 90px;
+      object-fit: contain;
+      margin-bottom: 12px;
+      filter: drop-shadow(0 0 12px rgba(0, 180, 255, 0.4));
+    }
+
+    .hero h1 {
+      font-size: 1.8rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+      color: #ffffff;
+    }
+
+    .hero h1 span {
+      color: var(--primary);
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      max-width: 500px;
+      margin: 8px auto 0;
+    }
+
+    /* Navegación de Categorías */
+    .tabs-container {
+      position: sticky;
+      top: 36px;
+      z-index: 90;
+      background: rgba(7, 11, 20, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 15px;
+      overflow-x: auto;
+      white-space: nowrap;
+      display: flex;
+      gap: 8px;
+      scrollbar-width: none;
+    }
+
+    .tabs-container::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab-btn {
+      background: var(--bg-card);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #ffffff;
+      border-color: transparent;
+      box-shadow: 0 0 12px rgba(0, 180, 255, 0.3);
+    }
+
+    /* Contenedor Principal */
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 20px 15px;
+    }
+
+    .category-section {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .category-section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-header {
+      margin-bottom: 18px;
+    }
+
+    .section-header h2 {
+      font-size: 1.35rem;
+      color: #ffffff;
+      margin-bottom: 4px;
+    }
+
+    .section-header p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* Cajas Interactivas Especiales (Portafolio y Demo IA) */
+    .demo-box {
+      background: linear-gradient(135deg, rgba(0, 102, 255, 0.14), rgba(0, 180, 255, 0.06));
+      border: 1px solid rgba(0, 180, 255, 0.35);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .demo-box h3 {
+      font-size: 1rem;
+      color: var(--primary);
+    }
+
+    .demo-box p {
+      font-size: 0.86rem;
+      color: #cbd5e1;
+    }
+
+    .demo-btn {
+      display: inline-block;
+      text-align: center;
+      background: var(--primary);
+      color: #070b14;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 10px 16px;
+      border-radius: 10px;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    .demo-btn.whatsapp-demo {
+      background: var(--accent-green);
+      color: #052e16;
+    }
+
+    .demo-btn:active {
+      transform: scale(0.98);
+    }
+
+    /* Grid de Productos */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      transition: border-color 0.2s ease;
+    }
+
+    .card:hover {
+      border-color: rgba(0, 180, 255, 0.5);
+    }
+
+    .badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: var(--accent-promo);
+      color: #ffffff;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+
+    .badge.launch {
+      background: var(--primary-dark);
+    }
+
+    .card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 6px;
+      padding-right: 75px;
+      color: #ffffff;
+    }
+
+    .card-desc {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .old-price {
+      text-decoration: line-through;
+      color: #64748b;
+      font-size: 0.88rem;
+    }
+
+    .current-price {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .price-unit {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .add-btn {
+      width: 100%;
+      background: transparent;
+      color: var(--primary);
+      border: 1px solid var(--primary);
+      padding: 10px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .add-btn:hover, .add-btn.added {
+      background: var(--primary);
+      color: #070b14;
+    }
+
+    .quote-btn {
+      display: block;
+      width: 100%;
+      text-align: center;
+      text-decoration: none;
+      background: linear-gradient(135deg, #0066ff, #00b4ff);
+      color: #ffffff;
+      padding: 10px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
+
+    /* Footer Contacto Directo */
+    .direct-contact {
+      margin-top: 35px;
+      text-align: center;
+      padding: 20px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+    }
+
+    .direct-contact p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .direct-btn {
+      display: inline-block;
+      background: transparent;
+      border: 1px solid var(--text-muted);
+      color: var(--text-main);
+      text-decoration: none;
+      padding: 9px 18px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    /* Barra Flotante del Carrito */
+    .cart-bar {
+      position: fixed;
+      bottom: 15px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 30px);
+      max-width: 500px;
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #ffffff;
+      padding: 14px 20px;
+      border-radius: 14px;
+      display: none;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 8px 25px rgba(0, 102, 255, 0.45);
+      cursor: pointer;
+      z-index: 200;
+    }
+
+    .cart-bar.visible {
+      display: flex;
+    }
+
+    .cart-bar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+    }
+
+    .cart-count {
+      background: #070b14;
+      color: var(--primary);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+    }
+
+    /* Modal del Carrito */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(4px);
+      display: none;
+      justify-content: center;
+      align-items: flex-end;
+      z-index: 300;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--bg-card);
+      width: 100%;
+      max-width: 520px;
+      max-height: 88vh;
+      overflow-y: auto;
+      border-top-left-radius: 20px;
+      border-top-right-radius: 20px;
+      padding: 22px 18px;
+      border-top: 1px solid var(--primary);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .close-modal {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      gap: 10px;
+    }
+
+    .cart-item-info {
+      font-size: 0.88rem;
+    }
+
+    .cart-item-price {
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.85rem;
+    }
+
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .qty-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg-dark);
+      color: #ffffff;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .client-input {
+      width: 100%;
+      background: var(--bg-dark);
+      border: 1px solid var(--border);
+      color: #ffffff;
+      padding: 11px 12px;
+      border-radius: 10px;
+      margin: 14px 0;
+      font-size: 0.9rem;
+    }
+
+    .total-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin: 14px 0;
+    }
+
+    .checkout-btn {
+      width: 100%;
+      background: var(--accent-green);
+      color: #052e16;
+      border: none;
+      padding: 14px;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      font-weight: 800;
+      cursor: pointer;
+      margin-bottom: 10px;
+    }
+
+    .qr-toggle-btn {
+      width: 100%;
+      background: transparent;
+      color: var(--primary);
+      border: 1px solid var(--primary);
+      padding: 11px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .qr-box {
+      display: none;
+      text-align: center;
+      margin-top: 14px;
+      padding: 14px;
+      background: #ffffff;
+      border-radius: 12px;
+      color: #0f172a;
+    }
+
+    .qr-box.show {
+      display: block;
+    }
+
+    .qr-box img {
+      max-width: 220px;
+      width: 100%;
+      border-radius: 8px;
+      margin-bottom: 8px;
+    }
+
+    .qr-box p {
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Cinta Navideña -->
+  <div class="promo-bar">
+    🎄 Promo Navidad Nexus Digital: Descuentos válidos hasta el 23 de Diciembre
+  </div>
+
+  <!-- Portada -->
+  <header class="hero">
+    <img src="logo.png" alt="Logo Nexus Digital" class="logo-img" onerror="this.style.display='none'">
+    <h1>NEXUS <span>DIGITAL</span></h1>
+    <p>Sistematizamos tus ventas con Marketing, Tiendas Virtuales y Automatización con IA.</p>
+  </header>
+
+  <!-- Pestañas de Categorías -->
+  <nav class="tabs-container">
+    <button class="tab-btn active" onclick="showCategory('marketing', this)">Marketing y Videos</button>
+    <button class="tab-btn" onclick="showCategory('tiendas', this)">Tiendas Web</button>
+    <button class="tab-btn" onclick="showCategory('whatsapp', this)">WhatsApp IA</button>
+    <button class="tab-btn" onclick="showCategory('mayoristas', this)">Mayoristas (PDF)</button>
+    <button class="tab-btn" onclick="showCategory('combos', this)">Combos y Partner</button>
+  </nav>
+
+  <main class="container">
+
+    <!-- CATEGORÍA 1: MARKETING -->
+    <section id="marketing" class="category-section active">
+      <div class="section-header">
+        <h2>Marketing y Creación de Contenido</h2>
+        <p>Estrategia, grabación y edición enfocada en atraer clientes reales en redes.</p>
+      </div>
+
+      <div class="demo-box">
+        <h3>🎬 Mira nuestro trabajo real</h3>
+        <p>Revisa 5 videos recientes que produjimos y editamos para distintos negocios.</p>
+        <a href="https://drive.google.com/drive/folders/1B7Fom2YazJ9bZufHf-q7kcmc2EQhPuUW?usp=sharing" target="_blank" class="demo-btn">
+          Ver Portafolio de Videos (Drive)
+        </a>
+      </div>
+
+      <div class="products-grid">
+        <div class="card">
+          <span class="badge">Promo Navidad</span>
+          <div>
+            <h3>Plan Creador (3 Videos)</h3>
+            <p class="card-desc">Estrategia comercial + grabación y edición de 3 videos cortos (Reels/TikTok) de alto impacto.</p>
+          </div>
+          <div>
+            <div class="price-row">
+              <span class="old-price">Bs. 300</span>
+              <span class="current-price">Bs. 250</span>
+            </div>
+            <button class="add-btn" onclick="addToCart('Plan Creador (3 Videos)', 250, this)">+ Agregar al pedido</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <span class="badge">Promo Navidad</span>
+          <div>
+            <h3>Plan Productor (6 Videos)</h3>
+            <p class="card-desc">Estrategia comercial + grabación y edición de 6 videos cortos. Ideal para crecer rápido.</p>
+          </div>
+          <div>
+            <div class="price-row">
+              <span class="old-price">Bs. 500</span>
+              <span class="current-price">Bs. 450</span>
+            </div>
+            <button class="add-btn" onclick="addToCart('Plan Productor (6 Videos)', 450, this)">+ Agregar al pedido</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <span class="badge">Promo Navidad</span>
+          <div>
+            <h3>Plan Viral (10 Videos)</h3>
+            <p class="card-desc">Estrategia + 10 videos al mes para publicar de 2 a 3 veces por semana y mantener el algoritmo activo.</p>
+          </div>
+          <div>
+            <div class="price-row">
+              <span class="old-price">Bs. 800</span>
+              <span class="current-price">Bs. 700</span>
+            </div>
+            <button class="add-btn" onclick="addToCart('Plan Viral (10 Videos)', 700, this)">+ Agregar al pedido</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div>
+            <h3>Setup Omnicanal Blindado</h3>
+            <p class="card-desc">Creación profesional de Facebook, Instagram y TikTok + sistema anti-ban + guía de dominio para el dueño.</p>
+          </div>
+          <div>
+            <div class="price-row">
+              <span class="current-price">Bs. 300</span>
+              <span class="price-unit">Pago único</span>
+            </div>
+            <button class="add-btn" onclick="addToCart('Setup Omnicanal Blindado', 300, this)">+ Agregar al pedido</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div>
+            <h3>Gestión de Cuentas (Community)</h3>
+            <p class="card-desc">Administración de tus redes, moderación de comentarios y mantenimiento omnicanal durante 30 días.</p>
+          </div>
+          <div>
+            <div class="price-row">
+              <span class="current-price">Bs. 300</span>
+              <span class="price-unit">/ mes</span>
+            </div>
+            <button class="add-btn" onclick="addToCart('Gestión de Cuentas (1 mes)', 300, this)">+ Agregar al pedido</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CATEGORÍA 2: TIENDAS WEB -->
+    <section id="tiendas" class="category-section">
+      <div class="section-header">
+        <h2>Tiendas Virtuales E-commerce</h2>
+        <p>Carrito de compras 24/7 con enlace directo a tu WhatsApp. Sin comisiones por venta.</p>
+      </div>
+
+      <div class="products-grid">
+        <div class="card">
+          <span class="badge launch">Lanzamiento</span>
+          <div>
+            <h3>Catálogo Web Interactivo (Hasta 30 prod.)</h3>
+            <p class="card-desc">Página web rápida estilo esta misma tienda, con carrito y envío a WhatsApp. Cero mensualidades.</p>
+          </div>
+          <div>
+            <div class="price-row">
+              <span class="old-price">Bs. 200</span>
+              <span class="current-price">Bs. 150</span>
+            </div>
+            <button class="add-btn" onclick="addToCart('Catálogo Web Interactivo (30 prod.)', 150, this)">+ Agregar al pedido</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <span class="badge launch">Lanzamiento</span>
+          <div>
+            <h3>Catálogo Web Interactivo (Hasta 80 prod.)</h3>
+            <p class="card-desc">Página web interactiva para catálogos amplios, organizada por categorías y carrito directo a WhatsApp.</p>
+          </div>
+          <div>
+            <div class="price-row">
+              <span class="old-price">Bs. 300</span>
+              <span class="current-price">Bs. 250</span>
+            </div>
+            <button class="add-btn" onclick="addToCart('Catálogo Web Interactivo (80 prod.)', 250, this)">+ Agregar al pedido</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <span class="badge">Promo Navidad</span>
+          <div>
+            <h3>Tienda E-commerce Pro (15 prod.)</h3>
+            <p class="card-desc">Tienda con panel administrativo para gestionar stock, caja, registro de pedidos y diseño profesional.</p>
+          </div>
+          <div>
+            <div class="price-row">
+              <span class="old-price">Bs. 400</span>
+              <span class="current-price">Bs. 350</span>
+            </div>
+            <button class="add-btn" onclick="addToCart('Tienda E-commerce Pro (15 prod.)', 350, this)">+ Agregar al pedido</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <span class="badge">Promo Navidad</span>
+          <div>
+            <h3>Tienda E-commerce Pro (50 prod.)</h3>
+            <p class="card-desc">Tienda completa con panel de control de stock y caja, categorías ordenadas y carga de hasta 50 productos.</p>
+          </div>
+          <div>
+            <div class="price-row">
+              <span class="old-price">Bs. 700</span>
+              <span class="current-price">Bs. 600</span>
+            </div>
+            <button class="add-btn" onclick="addToCart('Tienda E-commerce Pro (50 prod.)', 600, this)">+ Agregar al pedido</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div>
+            <h3>Mantenimiento Mensual Tienda</h3>
+            <p class="card-desc">Nosotros actualizamos tus precios, fotos y stock cada mes para que tú no pierdas tiempo.</p>
+          </div>
+          <div>
+            <div class="price-row">
+              <span class="current-price">Bs. 150</span>
+              <span class="price-unit">/ mes</span>
+            </div>
+            <button class="add-btn" onclick="addToCart('Mantenimiento Mensual Tienda', 150, this)">+ Agregar al pedido</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div>
+            <h3>Capacitación 1 a 1 (Autogestión)</h3>
+            <p class="card-desc">Te enseñamos a manejar tu tienda y actualizar productos desde tu celular para que seas independiente.</p>
+          </div>
+          <div>
+            <div class="price-row">
+              <span class="current-price">Bs. 150</span>
+              <span class="price-unit">Pago único</span>
+            </div>
+            <button class="add-btn" onclick="addToCart('Capacitación 1 a 1 Tienda', 150, this)">+ Agregar al pedido</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CATEGORÍA 3: WHATSAPP IA -->
+    <section id="whatsapp" class="category-section">
+      <div class="section-header">
+        <h2>Automatización WhatsApp & IA</h2>
+        <p>Atención 24/7 con respuestas humanizadas que cierran ventas mientras duermes.</p>
+      </div>
+
+      <div class="demo-box">
+        <h3>🤖 Prueba nuestra Inteligencia Artificial ahora mismo</h3>
+        <p>Escríbele o envíale una <strong>nota de voz (audio)</strong> a nuestro bot oficial para ver cómo responde en segundos. Además, si tu negocio es de ropa, calzados o accesorios, podemos configurarla para que también <strong>lea e interprete imágenes</strong> de tus clientes.</p>
+        <a href="https://wa.me/59177666526?text=Hola%20Nexus%2C%20quiero%20probar%20c%C3%B3mo%20responde%20tu%20Inteligencia%20Artificial." target="_blank" class="demo-btn whatsapp-demo">
+          Probar IA en WhatsApp ahora
+        </a>
+      </div>
+
+      <div class="products-grid">
+        <div class="card">
+          <span class="badge">Promo Navidad</span>
+          <div>
+            <h3>Solo Instalación Chatbot IA</h3>
+            <p class="card-desc">Si ya tienes tu WhatsApp configurado, conectamos y entrenamos tu asistente de IA con tus precios y respuestas.</p>
+          </div>
+          <div>
+            <div class="price-row">
+              <span class="old-price">Bs. 150</span>
+              <span class="current-price">Bs. 100</span>
+            </div>
+            <button class="add-btn" onclick="addToCart('Solo Instalación Chatbot IA', 100, this)">+ Agregar al pedido</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div>
+            <h3>WhatsApp Básico</h3>
+            <p class="card-desc">Perfil profesional, mensaje de bienvenida automático, horarios y hasta 4 respuestas rápidas.</p>
+          </div>
+          <div>
+            <div class="price-row">
+              <span class="current-price">Bs. 150</span>
+            </div>
+            <button class="add-btn" onclick="addToCart('WhatsApp Básico', 150, this)">+ Agregar al pedido</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div>
+            <h3>Combo WhatsApp Inteligente</h3>
+            <p class="card-desc">Configuración de WhatsApp Básico + instalación y entrenamiento de Chatbot IA. (Ahorras Bs. 50).</p>
+          </div>
+          <div>
+            <div class="price-row">
+              <span class="current-price">Bs. 250</span>
+            </div>
+            <button class="add-btn" onclick="addToCart('Combo WhatsApp Inteligente', 250, this)">+ Agregar al pedido</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div>
+            <h3>WhatsApp Estándar</h3>
+            <p class="card-desc">Todo lo del Básico + catálogo nativo de WhatsApp (hasta 15 productos) + flujo de ventas ordenado.</p>
+          </div>
+          <div>
+            <div class="price-row">
+              <span class="current-price">Bs. 350</span>
+            </div>
+            <button class="add-btn" onclick="addToCart('WhatsApp Estándar', 350, this)">+ Agregar al pedido</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div>
+            <h3>WhatsApp IA Premium</h3>
+            <p class="card-desc">Catálogo grande (30+ productos) + flujo completo + Chatbot con Inteligencia Artificial humanizada.</p>
+          </div>
+          <div>
+            <div class="price-row">
+              <span class="current-price">Bs. 500</span>
+            </div>
+            <button class="add-btn" onclick="addToCart('WhatsApp IA Premium', 500, this)">+ Agregar al pedido</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div>
+            <h3>Mantenimiento o Capacitación Catálogo</h3>
+            <p class="card-desc">Elige entre actualización mensual hecha por nosotros o capacitación única para que subas tus productos.</p>
+          </div>
+          <div>
+            <div class="price-row">
+              <span class="current-price">Bs. 100</span>
+            </div>
+            <button class="add-btn" onclick="addToCart('Mantenimiento/Capacitación Catálogo WA', 100, this)">+ Agregar al pedido</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CATEGORÍA 4: MAYORISTAS (PDF) -->
+    <section id="mayoristas" class="category-section">
+      <div class="section-header">
+        <h2>Sector Mayoristas (Catálogos PDF)</h2>
+        <p>Archivos ligeros y portátiles con botones de compra directos para difusión masiva.</p>
+      </div>
+
+      <div class="products-grid">
+        <div class="card">
+          <div>
+            <h3>Catálogo PDF "El Impulso"</h3>
+            <p class="card-desc">Hasta 30 productos con diseño profesional y botones interactivos de consulta directa a tu WhatsApp.</p>
+          </div>
+          <div>
+            <div class="price-row">
+              <span class="current-price">Bs. 450</span>
+            </div>
+            <button class="add-btn" onclick="addToCart('Catálogo PDF El Impulso (30 prod.)', 450, this)">+ Agregar al pedido</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div>
+            <h3>Catálogo PDF "Corporativo"</h3>
+            <p class="card-desc">Hasta 70 productos 100% interactivo + base de datos codificada en Excel para control de inventario.</p>
+          </div>
+          <div>
+            <div class="price-row">
+              <span class="current-price">Bs. 800</span>
+            </div>
+            <button class="add-btn" onclick="addToCart('Catálogo PDF Corporativo (70 prod.)', 800, this)">+ Agregar al pedido</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div>
+            <h3>Actualización de Catálogo PDF</h3>
+            <p class="card-desc">Reemplazo o modificación de precios, fotos y enlaces de hasta 30 productos. Pago por evento.</p>
+          </div>
+          <div>
+            <div class="price-row">
+              <span class="current-price">Bs. 150</span>
+            </div>
+            <button class="add-btn" onclick="addToCart('Actualización PDF (30 prod.)', 150, this)">+ Agregar al pedido</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CATEGORÍA 5: COMBOS Y PARTNER -->
+    <section id="combos" class="category-section">
+      <div class="section-header">
+        <h2>Combos Ecosistema y Growth Partner</h2>
+        <p>Soluciones llave en mano para escalar tus ventas sin preocuparte por la parte técnica.</p>
+      </div>
+
+      <div class="products-grid">
+        <div class="card">
+          <div>
+            <h3>Combo "Ventas Automáticas"</h3>
+            <p class="card-desc">Tienda E-commerce Express + WhatsApp IA Premium + Setup Omnicanal Blindado. Ahorro garantizado.</p>
+          </div>
+          <div>
+            <div class="price-row">
+              <span class="current-price">Bs. 1,000</span>
+              <span class="price-unit">Pago único</span>
+            </div>
+            <button class="add-btn" onclick="addToCart('Combo Ventas Automáticas', 1000, this)">+ Agregar al pedido</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div>
+            <h3>Combo "Director de Marketing"</h3>
+            <p class="card-desc">Setup Omnicanal + WhatsApp IA + Gestión de cuentas + 6 Videos mensuales (Plan Productor).</p>
+          </div>
+          <div>
+            <div class="price-row">
+              <span class="current-price">Bs. 1,200</span>
+              <span class="price-unit">/ mes</span>
+            </div>
+            <button class="add-btn" onclick="addToCart('Combo Director de Marketing (1 mes)', 1200, this)">+ Agregar al pedido</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div>
+            <h3>Combo "Dominio Digital"</h3>
+            <p class="card-desc">Setup Omnicanal + WhatsApp IA + Gestión de cuentas + 10 Videos mensuales (Plan Viral).</p>
+          </div>
+          <div>
+            <div class="price-row">
+              <span class="current-price">Bs. 1,500</span>
+              <span class="price-unit">/ mes</span>
+            </div>
+            <button class="add-btn" onclick="addToCart('Combo Dominio Digital (1 mes)', 1500, this)">+ Agregar al pedido</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div>
+            <h3>Modelo "Growth Partner" (A Comisión)</h3>
+            <p class="card-desc">Nos convertimos en tu socio digital: setup operativo accesible + comisión por cada venta cerrada. Nosotros ganamos si tú ganas.</p>
+          </div>
+          <div>
+            <div class="price-row">
+              <span class="current-price">A convenir</span>
+            </div>
+            <a href="https://wa.me/59176193040?text=Hola%20Favio%2C%20me%20interesa%20evaluar%20el%20modelo%20Growth%20Partner%20a%20comisi%C3%B3n%20para%20mi%20negocio." target="_blank" class="quote-btn">
+              Postular / Cotizar directo
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contacto Directo Secundario -->
+    <div class="direct-contact">
+      <p>¿Tienes un proyecto a medida o prefieres hablar directamente con el fundador?</p>
+      <a href="https://wa.me/59176193040?text=Hola%20Favio%2C%20vengo%20de%20la%20tienda%20web%20de%20Nexus%20Digital%20y%20tengo%20una%20consulta." target="_blank" class="direct-btn">
+        Hablar con un Asesor Humano
+      </a>
+    </div>
+
+  </main>
+
+  <!-- Barra Flotante del Carrito -->
+  <div id="cartBar" class="cart-bar" onclick="openCart()">
+    <div class="cart-bar-left">
+      <span id="cartCount" class="cart-count">0</span>
+      <span>Ver mi pedido</span>
+    </div>
+    <div id="cartTotalBar" style="font-weight: 800;">Bs. 0</div>
+  </div>
+
+  <!-- Modal del Carrito -->
+  <div id="cartModal" class="modal-overlay" onclick="closeCartOutside(event)">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Resumen de tu Pedido</h3>
+        <button class="close-modal" onclick="closeCart()">&times;</button>
+      </div>
+
+      <div id="cartItemsList"></div>
+
+      <input type="text" id="clientName" class="client-input" placeholder="Tu nombre o nombre de tu negocio (opcional)">
+
+      <div class="total-row">
+        <span>Total estimado:</span>
+        <span id="cartTotalModal" style="color: var(--primary);">Bs. 0</span>
+      </div>
+
+      <button class="checkout-btn" onclick="sendOrderToWhatsApp()">
+        Enviar Pedido por WhatsApp
+      </button>
+
+      <button class="qr-toggle-btn" onclick="toggleQR()">
+        Ver QR para Pago / Reserva
+      </button>
+
+      <div id="qrBox" class="qr-box">
+        <img src="qr.jpg" alt="QR de Pago Nexus Digital">
+        <p>Escanea el QR y envíanos el comprobante por WhatsApp al confirmar tu pedido.</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const BOT_WHATSAPP = "59177666526";
+    let cart = [];
+
+    function showCategory(categoryId, btn) {
+      document.querySelectorAll('.category-section').forEach(sec => sec.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(categoryId).classList.add('active');
+      btn.classList.add('active');
+      window.scrollTo({ top: 180, behavior: 'smooth' });
+    }
+
+    function addToCart(name, price, btn) {
+      const existing = cart.find(item => item.name === name);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ name, price, qty: 1 });
+      }
+      updateCartUI();
+
+      const originalText = btn.innerText;
+      btn.innerText = "✓ Agregado";
+      btn.classList.add("added");
+      setTimeout(() => {
+        btn.innerText = originalText;
+        btn.classList.remove("added");
+      }, 900);
+    }
+
+    function changeQty(index, delta) {
+      cart[index].qty += delta;
+      if (cart[index].qty <= 0) {
+        cart.splice(index, 1);
+      }
+      updateCartUI();
+      if (cart.length === 0) closeCart();
+    }
+
+    function updateCartUI() {
+      const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+      const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+      document.getElementById('cartCount').innerText = totalItems;
+      document.getElementById('cartTotalBar').innerText = `Bs. ${totalPrice}`;
+      document.getElementById('cartTotalModal').innerText = `Bs. ${totalPrice}`;
+
+      const cartBar = document.getElementById('cartBar');
+      if (totalItems > 0) {
+        cartBar.classList.add('visible');
+      } else {
+        cartBar.classList.remove('visible');
+      }
+
+      const list = document.getElementById('cartItemsList');
+      list.innerHTML = '';
+      cart.forEach((item, index) => {
+        list.innerHTML += `
+          <div class="cart-item">
+            <div class="cart-item-info">
+              <div><strong>${item.name}</strong></div>
+              <div class="cart-item-price">Bs. ${item.price * item.qty}</div>
+            </div>
+            <div class="qty-controls">
+              <button class="qty-btn" onclick="changeQty(${index}, -1)">-</button>
+              <span>${item.qty}</span>
+              <button class="qty-btn" onclick="changeQty(${index}, 1)">+</button>
+            </div>
+          </div>
+        `;
+      });
+    }
+
+    function openCart() {
+      document.getElementById('cartModal').classList.add('open');
+    }
+
+    function closeCart() {
+      document.getElementById('cartModal').classList.remove('open');
+    }
+
+    function closeCartOutside(e) {
+      if (e.target.id === 'cartModal') closeCart();
+    }
+
+    function toggleQR() {
+      document.getElementById('qrBox').classList.toggle('show');
+    }
+
+    function sendOrderToWhatsApp() {
+      if (cart.length === 0) return;
+
+      const clientName = document.getElementById('clientName').value.trim();
+      const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+      let message = "Hola Nexus Digital, quiero solicitar:\n";
+      cart.forEach(item => {
+        message += `- ${item.qty}x ${item.name} (Bs. ${item.price * item.qty})\n`;
+      });
+      message += `Total: Bs. ${totalPrice}`;
+      if (clientName) {
+        message += `\nNegocio/Nombre: ${clientName}`;
+      }
+
+      const url = `https://wa.me/${BOT_WHATSAPP}?text=${encodeURIComponent(message)}`;
+      window.open(url, '_blank');
+    }
+  </script>
+</body>
+</html>
