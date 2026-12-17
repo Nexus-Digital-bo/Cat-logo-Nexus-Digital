@@ -4,94 +4,124 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Nexus Digital | Tienda Oficial</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-dark: #070b14;
-      --bg-card: #111827;
-      --bg-card-hover: #182235;
-      --primary: #00b4ff;
-      --primary-dark: #0066ff;
-      --accent-promo: #ef4444;
-      --accent-green: #22c55e;
-      --text-main: #f8fafc;
-      --text-muted: #94a3b8;
-      --border: #1e293b;
+      --bg-page: #f1f5f9;
+      --bg-card: #ffffff;
+      --hero-dark: #0b1324;
+      --primary: #0284c7;
+      --primary-bright: #00b4ff;
+      --primary-soft: #e0f2fe;
+      --accent-promo: #e11d48;
+      --accent-green: #16a34a;
+      --accent-green-hover: #15803d;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --shadow-sm: 0 4px 12px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 10px 25px rgba(2, 132, 199, 0.12);
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-tap-highlight-color: transparent;
     }
 
     body {
-      background-color: var(--bg-dark);
+      background-color: var(--bg-page);
       color: var(--text-main);
-      padding-bottom: 100px;
+      padding-bottom: 110px;
       line-height: 1.5;
     }
 
     /* Cinta Promocional Navidad */
     .promo-bar {
-      background: linear-gradient(90deg, #b91c1c, #dc2626, #b91c1c);
+      background: linear-gradient(90deg, #be123c, #e11d48, #be123c);
       color: #ffffff;
       text-align: center;
-      padding: 8px 12px;
-      font-size: 0.85rem;
+      padding: 9px 14px;
+      font-size: 0.82rem;
       font-weight: 700;
-      letter-spacing: 0.3px;
+      letter-spacing: 0.2px;
       position: sticky;
       top: 0;
-      z-index: 100;
+      z-index: 120;
+      box-shadow: 0 2px 10px rgba(225, 29, 72, 0.25);
     }
 
-    /* Hero / Portada */
+    /* Hero / Portada Tecnológica con contraste */
     .hero {
       position: relative;
       text-align: center;
-      padding: 40px 20px 30px;
-      background-image: linear-gradient(to bottom, rgba(7, 11, 20, 0.78), rgba(7, 11, 20, 0.98)), url('fondo.png');
+      padding: 36px 20px 32px;
+      background-image: linear-gradient(135deg, rgba(11, 19, 36, 0.88), rgba(2, 132, 199, 0.72)), url('fondo.png');
       background-size: cover;
       background-position: center;
-      border-bottom: 1px solid var(--border);
+      color: #ffffff;
+      border-bottom-left-radius: 26px;
+      border-bottom-right-radius: 26px;
+      box-shadow: 0 10px 30px rgba(11, 19, 36, 0.18);
+    }
+
+    .logo-wrap {
+      display: inline-flex;
+      padding: 10px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      margin-bottom: 12px;
+      animation: floatLogo 3.5s ease-in-out infinite;
+    }
+
+    @keyframes floatLogo {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
     }
 
     .logo-img {
-      width: 90px;
-      height: 90px;
+      width: 72px;
+      height: 72px;
       object-fit: contain;
-      margin-bottom: 12px;
-      filter: drop-shadow(0 0 12px rgba(0, 180, 255, 0.4));
     }
 
     .hero h1 {
-      font-size: 1.8rem;
+      font-size: 1.85rem;
       font-weight: 800;
-      letter-spacing: 1px;
-      color: #ffffff;
+      letter-spacing: 0.5px;
     }
 
     .hero h1 span {
-      color: var(--primary);
+      color: #7dd3fc;
     }
 
     .hero p {
-      color: var(--text-muted);
-      font-size: 0.95rem;
-      max-width: 500px;
-      margin: 8px auto 0;
+      color: #e2e8f0;
+      font-size: 0.92rem;
+      max-width: 480px;
+      margin: 6px auto 0;
     }
 
-    /* Navegación de Categorías */
-    .tabs-container {
+    /* Navegación de Categorías (Pills) */
+    .tabs-wrapper {
       position: sticky;
       top: 36px;
-      z-index: 90;
-      background: rgba(7, 11, 20, 0.95);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--border);
-      padding: 12px 15px;
+      z-index: 100;
+      background: rgba(241, 245, 249, 0.92);
+      backdrop-filter: blur(10px);
+      padding: 14px 15px;
+      border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+    }
+
+    .tabs-container {
+      max-width: 960px;
+      margin: 0 auto;
       overflow-x: auto;
       white-space: nowrap;
       display: flex;
@@ -104,22 +134,29 @@
     }
 
     .tab-btn {
-      background: var(--bg-card);
+      background: #ffffff;
       color: var(--text-muted);
       border: 1px solid var(--border);
-      padding: 8px 16px;
+      padding: 9px 16px;
       border-radius: 999px;
       font-size: 0.85rem;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
-      transition: all 0.2s ease;
+      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 0 2px 5px rgba(15, 23, 42, 0.03);
+    }
+
+    .tab-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
     }
 
     .tab-btn.active {
-      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      background: linear-gradient(135deg, var(--primary), var(--primary-bright));
       color: #ffffff;
       border-color: transparent;
-      box-shadow: 0 0 12px rgba(0, 180, 255, 0.3);
+      box-shadow: 0 4px 14px rgba(2, 132, 199, 0.35);
+      transform: translateY(-1px);
     }
 
     /* Contenedor Principal */
@@ -131,25 +168,21 @@
 
     .category-section {
       display: none;
-      animation: fadeIn 0.25s ease;
     }
 
     .category-section.active {
       display: block;
     }
 
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
     .section-header {
       margin-bottom: 18px;
+      animation: slideUpFade 0.35s ease forwards;
     }
 
     .section-header h2 {
-      font-size: 1.35rem;
-      color: #ffffff;
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--text-main);
       margin-bottom: 4px;
     }
 
@@ -158,118 +191,160 @@
       color: var(--text-muted);
     }
 
-    /* Cajas Interactivas Especiales (Portafolio y Demo IA) */
+    /* Cajas Interactivas Especiales */
     .demo-box {
-      background: linear-gradient(135deg, rgba(0, 102, 255, 0.14), rgba(0, 180, 255, 0.06));
-      border: 1px solid rgba(0, 180, 255, 0.35);
-      border-radius: 14px;
-      padding: 16px;
+      background: linear-gradient(135deg, #ffffff, #f0f9ff);
+      border: 1px solid #bae6fd;
+      border-radius: 16px;
+      padding: 18px;
       margin-bottom: 20px;
       display: flex;
       flex-direction: column;
       gap: 10px;
+      box-shadow: var(--shadow-sm);
+      animation: slideUpFade 0.4s ease forwards;
     }
 
     .demo-box h3 {
-      font-size: 1rem;
+      font-size: 1.02rem;
+      font-weight: 800;
       color: var(--primary);
     }
 
     .demo-box p {
       font-size: 0.86rem;
-      color: #cbd5e1;
+      color: var(--text-muted);
     }
 
     .demo-btn {
       display: inline-block;
       text-align: center;
-      background: var(--primary);
-      color: #070b14;
+      background: linear-gradient(135deg, var(--primary), var(--primary-bright));
+      color: #ffffff;
       text-decoration: none;
       font-weight: 700;
       font-size: 0.88rem;
-      padding: 10px 16px;
-      border-radius: 10px;
-      transition: transform 0.15s ease, opacity 0.15s ease;
+      padding: 11px 18px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.25);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .demo-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(2, 132, 199, 0.35);
     }
 
     .demo-btn.whatsapp-demo {
-      background: var(--accent-green);
-      color: #052e16;
+      background: linear-gradient(135deg, #16a34a, #22c55e);
+      box-shadow: 0 4px 12px rgba(22, 163, 74, 0.25);
     }
 
-    .demo-btn:active {
-      transform: scale(0.98);
-    }
-
-    /* Grid de Productos */
+    /* Grid de Productos y Animaciones */
     .products-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 14px;
+      gap: 16px;
     }
 
     .card {
       background: var(--bg-card);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 16px;
+      border-radius: 18px;
+      padding: 18px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       position: relative;
-      transition: border-color 0.2s ease;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+      opacity: 0;
+      animation: slideUpFade 0.4s ease forwards;
+    }
+
+    .card:nth-child(1) { animation-delay: 0.04s; }
+    .card:nth-child(2) { animation-delay: 0.09s; }
+    .card:nth-child(3) { animation-delay: 0.14s; }
+    .card:nth-child(4) { animation-delay: 0.19s; }
+    .card:nth-child(5) { animation-delay: 0.24s; }
+    .card:nth-child(6) { animation-delay: 0.29s; }
+
+    @keyframes slideUpFade {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
 
     .card:hover {
-      border-color: rgba(0, 180, 255, 0.5);
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+      border-color: #7dd3fc;
+    }
+
+    .card.featured-card {
+      border: 1.5px solid #38bdf8;
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
     }
 
     .badge {
       position: absolute;
-      top: 12px;
-      right: 12px;
-      background: var(--accent-promo);
-      color: #ffffff;
+      top: 14px;
+      right: 14px;
+      background: #ffe4e6;
+      color: var(--accent-promo);
       font-size: 0.7rem;
-      font-weight: 700;
-      padding: 3px 8px;
+      font-weight: 800;
+      padding: 4px 10px;
       border-radius: 999px;
       text-transform: uppercase;
+      letter-spacing: 0.3px;
     }
 
     .badge.launch {
-      background: var(--primary-dark);
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .badge.star {
+      background: #fef3c7;
+      color: #b45309;
     }
 
     .card h3 {
-      font-size: 1.05rem;
+      font-size: 1.06rem;
+      font-weight: 800;
       margin-bottom: 6px;
-      padding-right: 75px;
-      color: #ffffff;
+      padding-right: 85px;
+      color: var(--text-main);
     }
 
     .card-desc {
-      font-size: 0.84rem;
+      font-size: 0.85rem;
       color: var(--text-muted);
-      margin-bottom: 14px;
+      margin-bottom: 16px;
     }
 
     .price-row {
       display: flex;
       align-items: baseline;
       gap: 8px;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
 
     .old-price {
       text-decoration: line-through;
-      color: #64748b;
+      color: #94a3b8;
       font-size: 0.88rem;
+      font-weight: 600;
     }
 
     .current-price {
-      font-size: 1.3rem;
+      font-size: 1.38rem;
       font-weight: 800;
       color: var(--primary);
     }
@@ -277,24 +352,33 @@
     .price-unit {
       font-size: 0.78rem;
       color: var(--text-muted);
+      font-weight: 600;
     }
 
     .add-btn {
       width: 100%;
-      background: transparent;
+      background: var(--primary-soft);
       color: var(--primary);
-      border: 1px solid var(--primary);
-      padding: 10px;
-      border-radius: 10px;
+      border: 1px solid #bae6fd;
+      padding: 11px;
+      border-radius: 12px;
       font-weight: 700;
       font-size: 0.88rem;
       cursor: pointer;
       transition: all 0.2s ease;
     }
 
-    .add-btn:hover, .add-btn.added {
+    .add-btn:hover {
       background: var(--primary);
-      color: #070b14;
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .add-btn.added {
+      background: var(--accent-green);
+      color: #ffffff;
+      border-color: var(--accent-green);
+      transform: scale(0.98);
     }
 
     .quote-btn {
@@ -302,22 +386,28 @@
       width: 100%;
       text-align: center;
       text-decoration: none;
-      background: linear-gradient(135deg, #0066ff, #00b4ff);
+      background: linear-gradient(135deg, #0f172a, #1e293b);
       color: #ffffff;
-      padding: 10px;
-      border-radius: 10px;
+      padding: 11px;
+      border-radius: 12px;
       font-weight: 700;
       font-size: 0.88rem;
+      transition: transform 0.2s ease;
+    }
+
+    .quote-btn:hover {
+      transform: translateY(-2px);
     }
 
     /* Footer Contacto Directo */
     .direct-contact {
-      margin-top: 35px;
+      margin-top: 32px;
       text-align: center;
-      padding: 20px;
-      background: var(--bg-card);
+      padding: 22px 18px;
+      background: #ffffff;
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: 18px;
+      box-shadow: var(--shadow-sm);
     }
 
     .direct-contact p {
@@ -328,38 +418,76 @@
 
     .direct-btn {
       display: inline-block;
-      background: transparent;
-      border: 1px solid var(--text-muted);
-      color: var(--text-main);
+      background: #0f172a;
+      color: #ffffff;
       text-decoration: none;
-      padding: 9px 18px;
-      border-radius: 10px;
-      font-size: 0.85rem;
-      font-weight: 600;
+      padding: 10px 20px;
+      border-radius: 12px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      transition: background 0.2s ease;
+    }
+
+    .direct-btn:hover {
+      background: var(--primary);
+    }
+
+    /* Notificación Toast */
+    .toast {
+      position: fixed;
+      top: 52px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-20px);
+      background: #0f172a;
+      color: #ffffff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.25);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      z-index: 400;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
     }
 
     /* Barra Flotante del Carrito */
     .cart-bar {
       position: fixed;
-      bottom: 15px;
+      bottom: 16px;
       left: 50%;
       transform: translateX(-50%);
       width: calc(100% - 30px);
       max-width: 500px;
-      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      background: linear-gradient(135deg, #0f172a, #0284c7);
       color: #ffffff;
       padding: 14px 20px;
-      border-radius: 14px;
+      border-radius: 16px;
       display: none;
       justify-content: space-between;
       align-items: center;
-      box-shadow: 0 8px 25px rgba(0, 102, 255, 0.45);
+      box-shadow: 0 10px 28px rgba(2, 132, 199, 0.38);
       cursor: pointer;
       z-index: 200;
     }
 
     .cart-bar.visible {
       display: flex;
+    }
+
+    .cart-bar.bump {
+      animation: bumpCart 0.3s ease;
+    }
+
+    @keyframes bumpCart {
+      0% { transform: translateX(-50%) scale(1); }
+      50% { transform: translateX(-50%) scale(1.04); }
+      100% { transform: translateX(-50%) scale(1); }
     }
 
     .cart-bar-left {
@@ -370,19 +498,20 @@
     }
 
     .cart-count {
-      background: #070b14;
+      background: #ffffff;
       color: var(--primary);
-      padding: 3px 9px;
+      padding: 3px 10px;
       border-radius: 999px;
       font-size: 0.85rem;
+      font-weight: 800;
     }
 
     /* Modal del Carrito */
     .modal-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.78);
-      backdrop-filter: blur(4px);
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(5px);
       display: none;
       justify-content: center;
       align-items: flex-end;
@@ -391,32 +520,52 @@
 
     .modal-overlay.open {
       display: flex;
+      animation: fadeOverlay 0.2s ease;
+    }
+
+    @keyframes fadeOverlay {
+      from { opacity: 0; }
+      to { opacity: 1; }
     }
 
     .modal {
-      background: var(--bg-card);
+      background: #ffffff;
       width: 100%;
       max-width: 520px;
-      max-height: 88vh;
+      max-height: 90vh;
       overflow-y: auto;
-      border-top-left-radius: 20px;
-      border-top-right-radius: 20px;
-      padding: 22px 18px;
-      border-top: 1px solid var(--primary);
+      border-top-left-radius: 24px;
+      border-top-right-radius: 24px;
+      padding: 24px 20px;
+      box-shadow: 0 -10px 35px rgba(15, 23, 42, 0.2);
+      animation: slideModalUp 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    @keyframes slideModalUp {
+      from { transform: translateY(100%); }
+      to { transform: translateY(0); }
     }
 
     .modal-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
+    }
+
+    .modal-header h3 {
+      font-size: 1.2rem;
+      font-weight: 800;
     }
 
     .close-modal {
-      background: none;
+      background: #f1f5f9;
       border: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
       color: var(--text-muted);
-      font-size: 1.5rem;
+      font-size: 1.3rem;
       cursor: pointer;
     }
 
@@ -448,112 +597,240 @@
     .qty-btn {
       width: 28px;
       height: 28px;
-      border-radius: 6px;
+      border-radius: 8px;
       border: 1px solid var(--border);
-      background: var(--bg-dark);
-      color: #ffffff;
+      background: #f8fafc;
+      color: var(--text-main);
       font-weight: 700;
       cursor: pointer;
     }
 
     .client-input {
       width: 100%;
-      background: var(--bg-dark);
+      background: #f8fafc;
       border: 1px solid var(--border);
-      color: #ffffff;
-      padding: 11px 12px;
-      border-radius: 10px;
+      color: var(--text-main);
+      padding: 12px 14px;
+      border-radius: 12px;
       margin: 14px 0;
       font-size: 0.9rem;
+      outline: none;
+    }
+
+    .client-input:focus {
+      border-color: var(--primary);
+      background: #ffffff;
     }
 
     .total-row {
       display: flex;
       justify-content: space-between;
-      font-size: 1.15rem;
+      font-size: 1.18rem;
       font-weight: 800;
-      margin: 14px 0;
+      margin: 12px 0 16px;
     }
 
     .checkout-btn {
       width: 100%;
       background: var(--accent-green);
-      color: #052e16;
+      color: #ffffff;
       border: none;
       padding: 14px;
-      border-radius: 12px;
+      border-radius: 14px;
       font-size: 0.95rem;
       font-weight: 800;
       cursor: pointer;
       margin-bottom: 10px;
+      box-shadow: 0 4px 12px rgba(22, 163, 74, 0.25);
     }
 
     .qr-toggle-btn {
       width: 100%;
-      background: transparent;
+      background: var(--primary-soft);
       color: var(--primary);
-      border: 1px solid var(--primary);
-      padding: 11px;
-      border-radius: 12px;
-      font-size: 0.88rem;
+      border: 1px solid #bae6fd;
+      padding: 12px;
+      border-radius: 14px;
+      font-size: 0.9rem;
       font-weight: 700;
       cursor: pointer;
     }
 
+    /* Sección de Pago por QR + Comprobante */
     .qr-box {
       display: none;
       text-align: center;
       margin-top: 14px;
-      padding: 14px;
-      background: #ffffff;
-      border-radius: 12px;
-      color: #0f172a;
+      padding: 16px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 16px;
     }
 
     .qr-box.show {
       display: block;
+      animation: slideUpFade 0.3s ease;
     }
 
-    .qr-box img {
-      max-width: 220px;
+    .qr-box img.qr-code {
+      max-width: 210px;
       width: 100%;
-      border-radius: 8px;
-      margin-bottom: 8px;
+      border-radius: 12px;
+      margin-bottom: 10px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      padding: 6px;
     }
 
-    .qr-box p {
-      font-size: 0.82rem;
-      font-weight: 600;
+    .upload-label {
+      display: block;
+      background: #ffffff;
+      border: 1.5px dashed var(--primary);
+      color: var(--primary);
+      padding: 10px;
+      border-radius: 12px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin: 10px 0;
+    }
+
+    .receipt-preview {
+      display: none;
+      max-width: 140px;
+      max-height: 140px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin: 8px auto;
+      border: 2px solid var(--accent-green);
+    }
+
+    .paid-btn {
+      width: 100%;
+      background: linear-gradient(135deg, #0284c7, #00b4ff);
+      color: #ffffff;
+      border: none;
+      padding: 13px;
+      border-radius: 12px;
+      font-size: 0.92rem;
+      font-weight: 800;
+      cursor: pointer;
+      margin-top: 8px;
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.3);
+    }
+
+    .qr-note {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-top: 8px;
     }
   </style>
 </head>
 <body>
 
+  <!-- Toast de confirmación -->
+  <div id="toast" class="toast">✓ Agregado a tu pedido</div>
+
   <!-- Cinta Navideña -->
   <div class="promo-bar">
-    🎄 Promo Navidad Nexus Digital: Descuentos válidos hasta el 23 de Diciembre
+    🎄 Promo Navidad Nexus Digital: Descuentos activos hasta el 23 de Diciembre
   </div>
 
   <!-- Portada -->
   <header class="hero">
-    <img src="logo.png" alt="Logo Nexus Digital" class="logo-img" onerror="this.style.display='none'">
+    <div class="logo-wrap">
+      <img src="logo.png" alt="Logo Nexus Digital" class="logo-img" onerror="this.parentElement.style.display='none'">
+    </div>
     <h1>NEXUS <span>DIGITAL</span></h1>
-    <p>Sistematizamos tus ventas con Marketing, Tiendas Virtuales y Automatización con IA.</p>
+    <p>Sistematizamos tus ventas con Tiendas Virtuales, Marketing y WhatsApp con IA.</p>
   </header>
 
   <!-- Pestañas de Categorías -->
-  <nav class="tabs-container">
-    <button class="tab-btn active" onclick="showCategory('marketing', this)">Marketing y Videos</button>
-    <button class="tab-btn" onclick="showCategory('tiendas', this)">Tiendas Web</button>
-    <button class="tab-btn" onclick="showCategory('whatsapp', this)">WhatsApp IA</button>
-    <button class="tab-btn" onclick="showCategory('mayoristas', this)">Mayoristas (PDF)</button>
-    <button class="tab-btn" onclick="showCategory('combos', this)">Combos y Partner</button>
-  </nav>
+  <div class="tabs-wrapper">
+    <nav class="tabs-container">
+      <button class="tab-btn active" onclick="showCategory('destacados', this)">🔥 Destacados</button>
+      <button class="tab-btn" onclick="showCategory('marketing', this)">🎬 Marketing</button>
+      <button class="tab-btn" onclick="showCategory('tiendas', this)">🛒 Tiendas Web</button>
+      <button class="tab-btn" onclick="showCategory('whatsapp', this)">🤖 WhatsApp IA</button>
+      <button class="tab-btn" onclick="showCategory('mayoristas', this)">📄 Mayoristas</button>
+      <button class="tab-btn" onclick="showCategory('combos', this)">🚀 Combos</button>
+    </nav>
+  </div>
 
   <main class="container">
 
+    <!-- CATEGORÍA 0 (INICIO): DESTACADOS -->
+    <section id="destacados" class="category-section active">
+      <div class="section-header">
+        <h2>Servicios Destacados</h2>
+        <p>Las soluciones más vendidas y las ofertas de lanzamiento más aprovechadas esta semana.</p>
+      </div>
+
+      <div class="products-grid">
+        <div class="card featured-card">
+          <span class="badge launch">Lanzamiento</span>
+          <div>
+            <h3>Catálogo Web Interactivo (Hasta 30 prod.)</h3>
+            <p class="card-desc">Tu propia tienda web rápida como esta, con carrito de compras y envío directo a WhatsApp. Cero mensualidades.</p>
+          </div>
+          <div>
+            <div class="price-row">
+              <span class="old-price">Bs. 200</span>
+              <span class="current-price">Bs. 150</span>
+            </div>
+            <button class="add-btn" onclick="addToCart('Catálogo Web Interactivo (30 prod.)', 150, this)">+ Agregar al pedido</button>
+          </div>
+        </div>
+
+        <div class="card featured-card">
+          <span class="badge">Promo Navidad</span>
+          <div>
+            <h3>Solo Instalación Chatbot IA</h3>
+            <p class="card-desc">Conectamos y entrenamos Inteligencia Artificial en tu WhatsApp actual para que responda 24/7 por texto y audio.</p>
+          </div>
+          <div>
+            <div class="price-row">
+              <span class="old-price">Bs. 150</span>
+              <span class="current-price">Bs. 100</span>
+            </div>
+            <button class="add-btn" onclick="addToCart('Solo Instalación Chatbot IA', 100, this)">+ Agregar al pedido</button>
+          </div>
+        </div>
+
+        <div class="card featured-card">
+          <span class="badge">Más Vendido</span>
+          <div>
+            <h3>Plan Productor (6 Videos)</h3>
+            <p class="card-desc">Estrategia comercial + grabación y edición de 6 videos cortos (Reels/TikTok) enfocados en atraer clientes reales.</p>
+          </div>
+          <div>
+            <div class="price-row">
+              <span class="old-price">Bs. 500</span>
+              <span class="current-price">Bs. 450</span>
+            </div>
+            <button class="add-btn" onclick="addToCart('Plan Productor (6 Videos)', 450, this)">+ Agregar al pedido</button>
+          </div>
+        </div>
+
+        <div class="card featured-card">
+          <span class="badge star">Ecosistema</span>
+          <div>
+            <h3>Combo "Ventas Automáticas"</h3>
+            <p class="card-desc">Tienda E-commerce Express + WhatsApp IA Premium + Setup Omnicanal Blindado. Todo listo para vender.</p>
+          </div>
+          <div>
+            <div class="price-row">
+              <span class="current-price">Bs. 1,000</span>
+              <span class="price-unit">Pago único</span>
+            </div>
+            <button class="add-btn" onclick="addToCart('Combo Ventas Automáticas', 1000, this)">+ Agregar al pedido</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- CATEGORÍA 1: MARKETING -->
-    <section id="marketing" class="category-section active">
+    <section id="marketing" class="category-section">
       <div class="section-header">
         <h2>Marketing y Creación de Contenido</h2>
         <p>Estrategia, grabación y edición enfocada en atraer clientes reales en redes.</p>
@@ -991,17 +1268,28 @@
         <span id="cartTotalModal" style="color: var(--primary);">Bs. 0</span>
       </div>
 
-      <button class="checkout-btn" onclick="sendOrderToWhatsApp()">
+      <button class="checkout-btn" onclick="sendOrderToWhatsApp(false)">
         Enviar Pedido por WhatsApp
       </button>
 
       <button class="qr-toggle-btn" onclick="toggleQR()">
-        Ver QR para Pago / Reserva
+        Pagar o Reservar por QR
       </button>
 
       <div id="qrBox" class="qr-box">
-        <img src="qr.jpg" alt="QR de Pago Nexus Digital">
-        <p>Escanea el QR y envíanos el comprobante por WhatsApp al confirmar tu pedido.</p>
+        <img src="qr.jpg" alt="QR de Pago Nexus Digital" class="qr-code">
+        <p style="font-size: 0.84rem; font-weight: 700; color: var(--text-main);">1. Escanea el QR desde tu banco</p>
+        
+        <label class="upload-label">
+          📎 2. Seleccionar captura del comprobante
+          <input type="file" id="receiptInput" accept="image/*" style="display:none;" onchange="previewReceipt(event)">
+        </label>
+        <img id="receiptPreview" class="receipt-preview" alt="Vista previa comprobante">
+
+        <button class="paid-btn" onclick="sendOrderToWhatsApp(true)">
+          ✅ He realizado el pago (Confirmar en WhatsApp)
+        </button>
+        <p class="qr-note">Se abrirá WhatsApp con tu confirmación lista. Solo adjunta tu captura en el chat para validar.</p>
       </div>
     </div>
   </div>
@@ -1009,13 +1297,31 @@
   <script>
     const BOT_WHATSAPP = "59177666526";
     let cart = [];
+    let hasReceipt = false;
 
     function showCategory(categoryId, btn) {
       document.querySelectorAll('.category-section').forEach(sec => sec.classList.remove('active'));
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-      document.getElementById(categoryId).classList.add('active');
+      
+      const target = document.getElementById(categoryId);
+      target.classList.add('active');
       btn.classList.add('active');
-      window.scrollTo({ top: 180, behavior: 'smooth' });
+
+      // Reiniciar animación de tarjetas al cambiar de pestaña
+      target.querySelectorAll('.card').forEach(card => {
+        card.style.animation = 'none';
+        card.offsetHeight; // trigger reflow
+        card.style.animation = null;
+      });
+
+      window.scrollTo({ top: 170, behavior: 'smooth' });
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.innerText = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 1800);
     }
 
     function addToCart(name, price, btn) {
@@ -1025,7 +1331,8 @@
       } else {
         cart.push({ name, price, qty: 1 });
       }
-      updateCartUI();
+      updateCartUI(true);
+      showToast(`✓ ${name} agregado`);
 
       const originalText = btn.innerText;
       btn.innerText = "✓ Agregado";
@@ -1041,11 +1348,11 @@
       if (cart[index].qty <= 0) {
         cart.splice(index, 1);
       }
-      updateCartUI();
+      updateCartUI(false);
       if (cart.length === 0) closeCart();
     }
 
-    function updateCartUI() {
+    function updateCartUI(animateBar) {
       const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
       const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
 
@@ -1056,6 +1363,11 @@
       const cartBar = document.getElementById('cartBar');
       if (totalItems > 0) {
         cartBar.classList.add('visible');
+        if (animateBar) {
+          cartBar.classList.remove('bump');
+          cartBar.offsetHeight;
+          cartBar.classList.add('bump');
+        }
       } else {
         cartBar.classList.remove('visible');
       }
@@ -1095,19 +1407,39 @@
       document.getElementById('qrBox').classList.toggle('show');
     }
 
-    function sendOrderToWhatsApp() {
+    function previewReceipt(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = document.getElementById('receiptPreview');
+        img.src = e.target.result;
+        img.style.display = 'block';
+        hasReceipt = true;
+        showToast("✓ Comprobante listo");
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function sendOrderToWhatsApp(isPaid) {
       if (cart.length === 0) return;
 
       const clientName = document.getElementById('clientName').value.trim();
       const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
 
-      let message = "Hola Nexus Digital, quiero solicitar:\n";
+      let message = isPaid
+        ? "✅ *PAGO REALIZADO POR QR* - Hola Nexus Digital, ya realicé el pago por:\n"
+        : "Hola Nexus Digital, quiero solicitar:\n";
+
       cart.forEach(item => {
         message += `- ${item.qty}x ${item.name} (Bs. ${item.price * item.qty})\n`;
       });
       message += `Total: Bs. ${totalPrice}`;
       if (clientName) {
         message += `\nNegocio/Nombre: ${clientName}`;
+      }
+      if (isPaid) {
+        message += `\n(Te adjunto la captura de mi comprobante a continuación)`;
       }
 
       const url = `https://wa.me/${BOT_WHATSAPP}?text=${encodeURIComponent(message)}`;
