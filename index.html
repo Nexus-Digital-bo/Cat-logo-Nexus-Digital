@@ -59,7 +59,7 @@
     .hero {
       position: relative;
       text-align: center;
-      padding: 36px 20px 32px;
+      padding: 34px 20px 28px;
       background-image: linear-gradient(135deg, rgba(11, 19, 36, 0.88), rgba(2, 132, 199, 0.72)), url('fondo.png');
       background-size: cover;
       background-position: center;
@@ -106,6 +106,29 @@
       font-size: 0.92rem;
       max-width: 480px;
       margin: 6px auto 0;
+    }
+
+    /* Botón de Respaldo Físico en Hero */
+    .trust-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 14px;
+      background: rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: #ffffff;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .trust-pill:hover {
+      background: rgba(255, 255, 255, 0.24);
+      transform: translateY(-1px);
     }
 
     /* Navegación de Categorías (Pills) */
@@ -399,7 +422,7 @@
       transform: translateY(-2px);
     }
 
-    /* Footer Contacto Directo */
+    /* Footer Contacto Directo y Respaldo */
     .direct-contact {
       margin-top: 32px;
       text-align: center;
@@ -413,7 +436,14 @@
     .direct-contact p {
       font-size: 0.88rem;
       color: var(--text-muted);
-      margin-bottom: 12px;
+      margin-bottom: 14px;
+    }
+
+    .footer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
     }
 
     .direct-btn {
@@ -425,11 +455,24 @@
       border-radius: 12px;
       font-size: 0.86rem;
       font-weight: 700;
+      border: none;
+      cursor: pointer;
       transition: background 0.2s ease;
     }
 
     .direct-btn:hover {
       background: var(--primary);
+    }
+
+    .direct-btn.secondary {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid #bae6fd;
+    }
+
+    .direct-btn.secondary:hover {
+      background: var(--primary);
+      color: #ffffff;
     }
 
     /* Notificación Toast */
@@ -506,7 +549,7 @@
       font-weight: 800;
     }
 
-    /* Modal del Carrito */
+    /* Modales (Carrito y Respaldo Físico) */
     .modal-overlay {
       position: fixed;
       inset: 0;
@@ -569,6 +612,60 @@
       cursor: pointer;
     }
 
+    /* Estilos específicos Modal de Respaldo Físico */
+    .location-photo {
+      width: 100%;
+      max-height: 240px;
+      object-fit: cover;
+      border-radius: 16px;
+      margin-bottom: 14px;
+      border: 1px solid var(--border);
+    }
+
+    .location-badge {
+      display: inline-block;
+      background: #dcfce7;
+      color: #15803d;
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+    }
+
+    .location-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 4px;
+    }
+
+    .location-address {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+      background: #f8fafc;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .maps-btn {
+      display: block;
+      width: 100%;
+      text-align: center;
+      text-decoration: none;
+      background: linear-gradient(135deg, var(--primary), var(--primary-bright));
+      color: #ffffff;
+      padding: 13px;
+      border-radius: 14px;
+      font-size: 0.94rem;
+      font-weight: 800;
+      box-shadow: 0 4px 14px rgba(2, 132, 199, 0.3);
+    }
+
+    /* Estilos Carrito */
     .cart-item {
       display: flex;
       justify-content: space-between;
@@ -743,6 +840,9 @@
     </div>
     <h1>NEXUS <span>DIGITAL</span></h1>
     <p>Sistematizamos tus ventas con Tiendas Virtuales, Marketing y WhatsApp con IA.</p>
+    <button class="trust-pill" onclick="openLocationModal()">
+      📍 Respaldo físico en Tarija · Ver ubicación
+    </button>
   </header>
 
   <!-- Pestañas de Categorías -->
@@ -838,8 +938,8 @@
 
       <div class="demo-box">
         <h3>🎬 Mira nuestro trabajo real</h3>
-        <p>Revisa 5 videos recientes que produjimos y editamos para distintos negocios.</p>
-        <a href="https://drive.google.com/drive/folders/1B7Fom2YazJ9bZufHf-q7kcmc2EQhPuUW?usp=sharing" target="_blank" class="demo-btn">
+        <p>Revisa los videos recientes que produjimos y editamos para distintos negocios.</p>
+        <a href="https://drive.google.com/drive/folders/1JASkrGet9cJyyV4UWJ9Rpref9N8jhQaT?usp=sharing" target="_blank" class="demo-btn">
           Ver Portafolio de Videos (Drive)
         </a>
       </div>
@@ -1232,12 +1332,17 @@
       </div>
     </section>
 
-    <!-- Contacto Directo Secundario -->
+    <!-- Footer Contacto Directo y Respaldo Físico -->
     <div class="direct-contact">
-      <p>¿Tienes un proyecto a medida o prefieres hablar directamente con el fundador?</p>
-      <a href="https://wa.me/59176193040?text=Hola%20Favio%2C%20vengo%20de%20la%20tienda%20web%20de%20Nexus%20Digital%20y%20tengo%20una%20consulta." target="_blank" class="direct-btn">
-        Hablar con un Asesor Humano
-      </a>
+      <p>¿Tienes un proyecto a medida o deseas conocer nuestro punto físico de respaldo en Tarija?</p>
+      <div class="footer-actions">
+        <a href="https://wa.me/59176193040?text=Hola%20Favio%2C%20vengo%20de%20la%20tienda%20web%20de%20Nexus%20Digital%20y%20tengo%20una%20consulta." target="_blank" class="direct-btn">
+          Hablar con un Asesor Humano
+        </a>
+        <button class="direct-btn secondary" onclick="openLocationModal()">
+          📍 Ver Respaldo Físico en Tarija
+        </button>
+      </div>
     </div>
 
   </main>
@@ -1249,6 +1354,30 @@
       <span>Ver mi pedido</span>
     </div>
     <div id="cartTotalBar" style="font-weight: 800;">Bs. 0</div>
+  </div>
+
+  <!-- Modal de Respaldo Físico en Tarija -->
+  <div id="locationModal" class="modal-overlay" onclick="closeLocationOutside(event)">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Respaldo Físico en Tarija</h3>
+        <button class="close-modal" onclick="closeLocationModal()">&times;</button>
+      </div>
+
+      <img src="respaldo.jpg" alt="Instituto Erick Saravia - Respaldo Físico Nexus Digital" class="location-photo" onerror="this.style.display='none'">
+
+      <span class="location-badge">✓ Punto Verificado</span>
+      <div class="location-title">Instituto Erick Saravia</div>
+      <div class="location-address">
+        <strong>Dirección:</strong><br>
+        B/ Las Panosas, calle Alejandro del Carpio entre Isaac Attie y Junín.<br>
+        Tarija, Bolivia.
+      </div>
+
+      <a href="https://maps.app.goo.gl/uFXHkDZK3PxezqRF8?g_st=ic" target="_blank" class="maps-btn">
+        🗺️ Cómo llegar (Abrir en Google Maps)
+      </a>
+    </div>
   </div>
 
   <!-- Modal del Carrito -->
@@ -1307,14 +1436,13 @@
       target.classList.add('active');
       btn.classList.add('active');
 
-      // Reiniciar animación de tarjetas al cambiar de pestaña
       target.querySelectorAll('.card').forEach(card => {
         card.style.animation = 'none';
-        card.offsetHeight; // trigger reflow
+        card.offsetHeight;
         card.style.animation = null;
       });
 
-      window.scrollTo({ top: 170, behavior: 'smooth' });
+      window.scrollTo({ top: 190, behavior: 'smooth' });
     }
 
     function showToast(msg) {
@@ -1401,6 +1529,18 @@
 
     function closeCartOutside(e) {
       if (e.target.id === 'cartModal') closeCart();
+    }
+
+    function openLocationModal() {
+      document.getElementById('locationModal').classList.add('open');
+    }
+
+    function closeLocationModal() {
+      document.getElementById('locationModal').classList.remove('open');
+    }
+
+    function closeLocationOutside(e) {
+      if (e.target.id === 'locationModal') closeLocationModal();
     }
 
     function toggleQR() {
